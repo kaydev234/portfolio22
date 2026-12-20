@@ -17,58 +17,24 @@ function getInitialDarkMode(): boolean {
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(getInitialDarkMode);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [prefillType, setPrefillType] = useState<string | undefined>(undefined);
-  const [prefillNote, setPrefillNote] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
-    try {
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    } catch {
-      // Ignore storage access errors in private contexts.
-    }
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch { /* Ignore restricted storage. */ }
   }, [isDark]);
-
-  const handleToggleTheme = () => {
-    setIsDark((prev) => !prev);
-  };
-
-  const handleInquireFromProject = (category: string, projectTitle: string) => {
-    setSelectedProject(null);
-    setPrefillType(category);
-    setPrefillNote(`Interested in discussing a project similar to ${projectTitle}. `);
-    window.setTimeout(() => {
-      const contactEl = document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth' });
-      }
-      const nameInput = document.getElementById('contact-name');
-      if (nameInput) {
-        nameInput.focus({ preventScroll: true });
-      }
-    }, 80);
-  };
 
   return (
     <div className="min-h-screen bg-white text-zinc-950 transition-colors duration-200 dark:bg-[#050505] dark:text-zinc-50">
-      <Header isDark={isDark} onToggleTheme={handleToggleTheme} />
-
+      <Header isDark={isDark} onToggleTheme={() => setIsDark((current) => !current)} />
       <main>
         <Hero />
         <MarqueeDivider />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <ExperienceSection />
-        <ContactSection prefillType={prefillType} prefillNote={prefillNote} />
+        <ContactSection />
       </main>
-
       <Footer />
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onNavigate={setSelectedProject}
-        onInquire={handleInquireFromProject}
-      />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} onNavigate={setSelectedProject} />
     </div>
   );
 }

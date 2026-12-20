@@ -1,10 +1,10 @@
 const ITEMS = [
   'Selected Work',
-  'Product Design',
-  'Frontend Engineering',
-  'Design Systems',
-  'Accessibility',
-  'Interaction Craft',
+  'Frontend Development',
+  'Full-stack Development',
+  'React & JavaScript',
+  'PHP & MySQL',
+  'Web Applications',
 ];
 
 export function MarqueeDivider() {

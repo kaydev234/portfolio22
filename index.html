@@ -3,28 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hannah Mercer — Product Design &amp; Frontend Engineering</title>
-    <meta name="description" content="Selected product design, frontend engineering, and design systems work by Hannah Mercer." />
-    <meta property="og:title" content="Hannah Mercer — Product Design &amp; Frontend Engineering" />
-    <meta property="og:description" content="Selected product design, frontend engineering, and design systems work by Hannah Mercer." />
+    <meta name="theme-color" content="#050505" />
+    <title>Lamidi Fawas | Full-stack Web Developer</title>
+    <meta name="description" content="Portfolio of Lamidi Fawas, a full-stack web developer based in Lagos, Nigeria. Explore projects built with React, JavaScript, PHP, MySQL, Node.js and Bootstrap." />
+    <meta property="og:title" content="Lamidi Fawas | Full-stack Web Developer" />
+    <meta property="og:description" content="Selected web development projects by Lamidi Fawas." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
         } catch (e) {}
       })();
     </script>
@@ -34,4 +29,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

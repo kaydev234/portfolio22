@@ -7,7 +7,6 @@ interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
   onNavigate: (project: Project) => void;
-  onInquire: (category: string, projectTitle: string) => void;
 }
 
 export function ProjectModal({ project, onClose, onNavigate }: ProjectModalProps) {
